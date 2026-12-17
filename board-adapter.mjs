@@ -1,8 +1,9 @@
 /**
- * Line Tangle — 60/120 FPS Board Adapter (Pinch/Wheel Zoom 4.0x, Pan, Multi-Tap & VFX).
+ * Line Tangle — 60/120 FPS Board Adapter (Pinch/Wheel Zoom 4.0x, Pan, Auto-Fit & Rich VFX).
  */
 import { GAME_CONFIG } from './config.mjs';
 import { createTangleSim } from './core/tangle-sim.mjs';
+import { pointAtS } from './core/spline.mjs';
 import { renderTangleFrame } from './core/tangle-render.mjs';
 
 const TAU = Math.PI * 2;
@@ -28,10 +29,10 @@ export function createBoardAdapter({
   let sim = null;
   let currentEntry = { level: 1, label: 'Level 1', modeType: 'levels' };
   let mode = 'idle', paused = false, animTime = 0, finishAge = 0;
-  let winNotified = false, winConfettiFired = false;
+  let winNotified = false, winConfettiFired = false, trailTimer = 0;
   let lastNow = performance.now(), frameStart = null, frameCount = 0, fps = 0, rafId = 0, destroyed = false;
 
-  const splashes = [], floatingTexts = [], hitBursts = [], confetti = [];
+  const splashes = [], trailDots = [], iceShards = [], floatingTexts = [], hitBursts = [], confetti = [];
   const pointers = new Map();
   let touchMode = 'none', downInfo = null, pinchRef = null, cachedRect = null;
 
@@ -88,11 +89,27 @@ export function createBoardAdapter({
 
   function spawnPaintSplash(bx, by, color) {
     const drops = Array.from({ length: 16 }, (_, i) => {
-      const a = (TAU * i) / 16 + (Math.random() - 0.5) * 0.3;
-      const dist = 10 + Math.random() * 24;
-      return { dx: Math.cos(a) * dist, dy: Math.sin(a) * dist, r: 2.2 + Math.random() * 3.8 };
+      const a = (TAU * i) / 16 + (Math.random() - 0.5) * 0.34;
+      const dist = 12 + Math.random() * 26;
+      return { ang: a, dx: Math.cos(a) * dist, dy: Math.sin(a) * dist, r: 2.2 + Math.random() * 3.6 };
     });
-    splashes.push({ x: bx, y: by, color, age: 0, life: 0.44, drops });
+    splashes.push({ x: bx, y: by, color, age: 0, life: 0.48, drops });
+  }
+
+  function spawnIceShatter(ribbon) {
+    if (!ribbon) return;
+    for (const s of [0, 1]) {
+      const pt = pointAtS(ribbon.curve, s);
+      for (let i = 0; i < 6; i++) {
+        const a = (TAU * i) / 6 + Math.random() * 0.5;
+        const spd = 28 + Math.random() * 55;
+        iceShards.push({
+          x: pt.x, y: pt.y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 16,
+          size: 3.5 + Math.random() * 3, rot: Math.random() * TAU, spin: (Math.random() - 0.5) * 10,
+          age: 0, life: 0.46,
+        });
+      }
+    }
   }
 
   function spawnWinConfetti() {
@@ -126,8 +143,7 @@ export function createBoardAdapter({
       }
       const pad = 22;
       contentBox = {
-        minX: minX - pad,
-        minY: minY - pad,
+        minX: minX - pad, minY: minY - pad,
         w: Math.max(110, (maxX - minX) + pad * 2),
         h: Math.max(110, (maxY - minY) + pad * 2),
       };
@@ -135,7 +151,7 @@ export function createBoardAdapter({
       contentBox = { minX: 0, minY: 0, w: BOARD_W, h: BOARD_H };
     }
     mode = 'live'; finishAge = 0; winNotified = false; winConfettiFired = false;
-    splashes.length = 0; floatingTexts.length = 0; hitBursts.length = 0; confetti.length = 0;
+    splashes.length = 0; trailDots.length = 0; iceShards.length = 0; floatingTexts.length = 0; hitBursts.length = 0; confetti.length = 0;
     pointers.clear(); touchMode = 'none'; downInfo = null; pinchRef = null;
     clampCam(1, 0, 0);
     resize();
@@ -145,6 +161,7 @@ export function createBoardAdapter({
   function handleSimEvents() {
     if (!sim) return;
     const evs = sim.drainEvents();
+    const snap = sim.getSnapshot();
     let changed = false;
     for (const e of evs) {
       changed = true;
@@ -154,11 +171,23 @@ export function createBoardAdapter({
         audio?.playSfx('splash', { combo: e.combo });
         if (e.combo >= 3) {
           const word = PRAISE_WORDS[Math.min(PRAISE_WORDS.length - 1, e.combo - 3)];
-          floatingTexts.push({ x: e.x, y: e.y - 10, text: `${word} ×${e.combo}`, color: e.color, age: 0, life: 0.78 });
+          floatingTexts.push({ x: e.x, y: e.y - 10, text: `${word} ×${e.combo}`, color: e.color, age: 0, life: 0.82 });
         }
-      } else if (e.type === 'hit') { hitBursts.push({ x: e.x, y: e.y, age: 0, life: 0.4 }); audio?.playSfx('hit'); }
-      else if (e.type === 'iceLocked' || e.type === 'iceThaw') audio?.playSfx('ice');
-      else if (e.type === 'hint') audio?.playSfx('hint');
+      } else if (e.type === 'hit') {
+        hitBursts.push({ x: e.x, y: e.y, age: 0, life: 0.44 });
+        floatingTexts.push({ x: e.x, y: e.y - 8, text: 'Blocked! -1', color: '#dc2626', age: 0, life: 0.75 });
+        audio?.playSfx('hit');
+      } else if (e.type === 'iceLocked') {
+        const rib = snap.ribbons[e.id];
+        if (rib) {
+          const pt = pointAtS(rib.curve, 0.5);
+          floatingTexts.push({ x: pt.x, y: pt.y - 6, text: 'Frozen!', color: '#0284c7', age: 0, life: 0.72 });
+        }
+        audio?.playSfx('ice');
+      } else if (e.type === 'iceThaw') {
+        spawnIceShatter(snap.ribbons[e.id]);
+        audio?.playSfx('ice');
+      } else if (e.type === 'hint') audio?.playSfx('hint');
       else if (e.type === 'win') { mode = 'won'; finishAge = 0; winNotified = false; winConfettiFired = false; clampCam(1, 0, 0); audio?.playSfx('win'); }
       else if (e.type === 'lose') { mode = 'full'; audio?.playSfx('fail'); emitState(); onFull?.(getSnapshot()); return; }
     }
@@ -247,14 +276,34 @@ export function createBoardAdapter({
 
     const dt = Math.min(0.05, Math.max(0, (now - lastNow) / 1000));
     lastNow = now; animTime += dt;
-    for (const list of [splashes, hitBursts, floatingTexts]) {
+    for (const list of [splashes, trailDots, hitBursts, floatingTexts]) {
       for (let i = list.length - 1; i >= 0; i--) {
         list[i].age += dt;
         if (list[i].age >= list[i].life) list.splice(i, 1);
       }
     }
-    if (mode === 'live' && sim) { sim.step(dt); handleSimEvents(); }
-    else if (mode === 'won') {
+    for (let i = iceShards.length - 1; i >= 0; i--) {
+      const sh = iceShards[i];
+      sh.age += dt; sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.vy += 120 * dt;
+      if (sh.age >= sh.life) iceShards.splice(i, 1);
+    }
+
+    if (mode === 'live' && sim) {
+      sim.step(dt);
+      handleSimEvents();
+      // Emit color sparkle trail dots behind moving beads
+      trailTimer += dt;
+      if (trailTimer >= 0.025) {
+        trailTimer = 0;
+        for (const r of sim.getSnapshot().ribbons) {
+          if (r.state === 'clearing') {
+            const pA = pointAtS(r.curve, r.left), pB = pointAtS(r.curve, r.right);
+            trailDots.push({ x: pA.x, y: pA.y, color: r.color, r: 3.0, age: 0, life: 0.24 });
+            trailDots.push({ x: pB.x, y: pB.y, color: r.color, r: 3.0, age: 0, life: 0.24 });
+          }
+        }
+      }
+    } else if (mode === 'won') {
       finishAge += dt;
       if (!winConfettiFired && finishAge >= 0.34) { winConfettiFired = true; spawnWinConfetti(); }
       if (!winNotified && finishAge >= GAME_CONFIG.celebrationWaitSec) { winNotified = true; onWinReady?.(getSnapshot()); }
@@ -262,7 +311,8 @@ export function createBoardAdapter({
     if (bg && ov && sim) {
       renderTangleFrame({
         bg, ov, w, h, ovW, ovH, baseScale, baseOffX, baseOffY, cam,
-        snap: sim.getSnapshot(), mode, finishAge, darkMode, animTime, splashes, hitBursts, floatingTexts, confetti,
+        snap: sim.getSnapshot(), mode, finishAge, darkMode, animTime,
+        splashes, trailDots, iceShards, hitBursts, floatingTexts, confetti,
       });
     }
   }

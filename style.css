@@ -9,8 +9,8 @@
   --pill-shadow: #d5c5a6;
   --wood-dark: #8b6547;
   --wood-deep: #6b4b32;
-  --ink: #4a3525;
-  --muted: #8a745f;
+  --ink: #3e2a1b;
+  --muted: #5f4733;
   --green-top: #65de49;
   --green-bot: #229828;
 }
@@ -190,7 +190,7 @@ body.theme-dark .cozy-logo-top { color: #f8e7ce; }
 .dock-tab {
   position: relative; padding: 7px 4px 6px; border-radius: 16px;
   display: flex; flex-direction: column; align-items: center; gap: 3px;
-  color: rgba(255, 248, 236, 0.74); font-size: 11px; font-weight: 800;
+  color: rgba(255, 250, 242, 0.92); font-size: 11px; font-weight: 800;
 }
 .dock-tab.active {
   color: #fff;
@@ -226,7 +226,7 @@ body.theme-dark .cozy-logo-top { color: #f8e7ce; }
   box-shadow: 0 3px 0 #166e1a;
 }
 .shop-buy-btn.is-coin { background: linear-gradient(180deg, #ffd15c, #e59315); color: #5b3812; box-shadow: 0 3px 0 #a36208; }
-.shop-buy-btn:disabled { opacity: 0.45; box-shadow: none; cursor: default; }
+.shop-buy-btn:disabled { opacity: 0.64; box-shadow: none; cursor: default; }
 
 .seg-tabs {
   display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px;
@@ -256,7 +256,7 @@ body.theme-dark .cozy-logo-top { color: #f8e7ce; }
 .lvl-btn.done { background: #dcfce7; border-color: #4ade80; box-shadow: 0 3px 0 #86efac; color: #166534; }
 .lvl-btn.done .lvl-star { color: #f59e0b; }
 .lvl-btn.current { background: linear-gradient(180deg, var(--green-top), var(--green-bot)); border-color: #a7f396; box-shadow: 0 3px 0 #166e1a; color: #fff; }
-.lvl-btn.locked { opacity: 0.42; box-shadow: none; cursor: default; }
+.lvl-btn.locked { opacity: 0.62; box-shadow: none; cursor: default; color: #7c644c; }
 
 /* Gameplay HUD */
 .play-hud { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 4px; }
@@ -311,7 +311,7 @@ body.theme-dark .cozy-logo-top { color: #f8e7ce; }
 body.theme-dark .tool-pill.hint-pill { background: #2c2a1f; border-color: #7c6626; box-shadow: 0 3px 0 #181710; }
 .tool-pill img { width: 25px; height: 25px; object-fit: contain; }
 .tool-pill small { font-size: 10px; color: var(--muted); font-weight: 800; white-space: nowrap; }
-.tool-pill:disabled { opacity: 0.42; box-shadow: none; cursor: default; }
+.tool-pill:disabled { opacity: 0.78; box-shadow: 0 2px 0 var(--pill-shadow); cursor: default; }
 .hint-badge {
   position: absolute; top: -6px; right: -3px; min-width: 21px; height: 21px; padding: 0 5px;
   border-radius: 999px; background: #ef4444; color: #fff; font-size: 11px; font-weight: 900;

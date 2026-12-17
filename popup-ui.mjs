@@ -147,7 +147,7 @@ export function createPopupManager({ audio } = {}) {
     },
     openPausePopup({ levelLabel, settings, moves, unlimited, onToggle, onResume, onRestart, onHome }) {
       const frag = document.createDocumentFragment();
-      frag.append(el('p', 'popup-sub', levelLabel), buildToggles(settings, onToggle));
+      frag.append(el('div', 'popup-badge-pill', levelLabel), buildToggles(settings, onToggle));
       const pair = el('div', 'pause-pair');
       const rBtn = el('button', 'plush-action blue');
       rBtn.type = 'button'; rBtn.append(svgIcon('retry', 17), el('span', '', 'Restart'));
@@ -253,7 +253,7 @@ export function createPopupManager({ audio } = {}) {
         cell.append(el('span', '', `Day ${idx + 1}`), img('assets/icon_coin.png', ''), el('b', '', `+${amt}`));
         grid.append(cell);
       });
-      box.append(grid, el('p', 'popup-sub', status.canClaim ? `Claim +${status.rewards[status.dayIndex]} Coins today!` : 'Daily bonus claimed · Try today\'s Extra Hard board!'));
+      box.append(el('div', 'popup-badge-pill', `Streak · ${status.streak} Day${status.streak === 1 ? '' : 's'}`), grid, el('p', 'popup-sub', status.canClaim ? `Claim +${status.rewards[status.dayIndex]} Coins today!` : 'Daily bonus claimed · Try today\'s Extra Hard board!'));
       const actions = [];
       if (status.canClaim) actions.push({ label: `Claim +${status.rewards[status.dayIndex]}`, tone: 'amber', act: onClaim });
       actions.push({ label: 'Play Daily Puzzle', icon: 'play', tone: 'green', act: onPlayDaily });
@@ -261,10 +261,14 @@ export function createPopupManager({ audio } = {}) {
     },
     openLivesPopup({ display, coins, onRefill, onOpenShop }) {
       const box = el('div', 'popup-story');
+      const row = el('div', 'popup-life-row');
+      for (let i = 0; i < 5; i++) {
+        row.append(img('assets/icon_heart.png', '', (!display.unlimited && i >= display.lives) ? 'off' : ''));
+      }
       const main = el('p', 'popup-note', display.unlimited ? `Unlimited (${display.sub})` : `${display.lives} / 5 Hearts`);
       const sub = el('p', 'popup-sub', display.isFull ? 'Hearts are full!' : `Next heart in ${display.sub}`);
       liveLifeEls = { main, sub };
-      box.append(artWrap('assets/icon_heart.png', 'Hearts'), main, sub);
+      box.append(artWrap('assets/icon_heart.png', 'Hearts'), row, main, sub);
       const actions = !display.isFull && !display.unlimited
         ? [{ label: 'Refill Full · 150 Coins', tone: 'green', disabled: coins < 150, act: onRefill }, { label: 'Open Shop', icon: 'shop', tone: 'amber', act: onOpenShop }]
         : [{ label: 'Great!', tone: 'green' }];
@@ -275,7 +279,11 @@ export function createPopupManager({ audio } = {}) {
       const input = document.createElement('input');
       input.className = 'popup-input'; input.value = player.name; input.maxLength = 24;
       const err = el('p', 'popup-sub', ''); err.style.color = '#dc2626';
-      box.append(artWrap('assets/hero_butterfly.png', 'Profile'), input, err, el('p', 'popup-sub', `Solved: ${stats.completed}/${stats.totalLevels} · Gallery: ${stats.unlocked}/${stats.catalogTotal}`));
+      const kpis = el('div', 'popup-kpi-grid');
+      const k1 = el('div', 'popup-kpi'); k1.append(el('strong', '', `${stats.completed}/${stats.totalLevels}`), el('span', '', 'Puzzles Solved'));
+      const k2 = el('div', 'popup-kpi'); k2.append(el('strong', '', `${stats.unlocked}/${stats.catalogTotal}`), el('span', '', 'Gallery Art'));
+      kpis.append(k1, k2);
+      box.append(artWrap('assets/hero_butterfly.png', 'Profile'), input, err, kpis);
       openPanel({
         title: 'Crafter Profile',
         kind: 'profile',
