@@ -1,0 +1,35 @@
+/**
+ * Line Tangle — Central Game Configuration (Light Cozy Paper)
+ */
+export const GAME_CONFIG = Object.freeze({
+  title: 'Line Tangle — Cozy String Art Puzzle',
+  logoLine1: 'Line',
+  logoLine2: 'Tangle',
+  storageKey: 'line-tangle-h5-player-v1',
+  totalLevels: 100,
+  startingCoins: 150,
+  firstWinCoins: 50,
+  replayWinCoins: 10,
+  dailyWinCoins: 120,
+  hintCoinCost: 25,
+  freeHintsPerLevel: 2,
+  rescueCoinCost: 100,
+  maxLives: 5,
+  lifeRegenMs: 15 * 60 * 1000,
+  freeCoinAmount: 100,
+  freeCoinCooldownMs: 5 * 60 * 1000,
+  dailyRewards: Object.freeze([100, 150, 200, 250, 300, 400, 500]),
+  celebrationWaitSec: 1.25,
+  catalog: Object.freeze([
+    { id: 'first_stitch', label: 'First Stitch', firstLevel: 1, icon: '🧵' },
+    { id: 'morning_bloom', label: 'Morning Bloom', firstLevel: 2, icon: '🌸' },
+    { id: 'butterflies', label: 'Silk Butterfly', firstLevel: 5, icon: '🦋' },
+    { id: 'candy_cane', label: 'Sweet Cane', firstLevel: 10, icon: '🍬' },
+    { id: 'royal_gown', label: 'Royal Dress', firstLevel: 20, icon: '👗' },
+    { id: 'tea_cup', label: 'Warm Cup', firstLevel: 35, icon: '☕' },
+    { id: 'diamond_ring', label: 'Sparkle Ring', firstLevel: 50, icon: '💍' },
+    { id: 'sports_car', label: 'Retro Coupe', firstLevel: 65, icon: '🚗' },
+    { id: 'dragon_head', label: 'Jade Dragon', firstLevel: 80, icon: '🐉' },
+    { id: 'grand_tapestry', label: 'Grand Tapestry', firstLevel: 100, icon: '👑' },
+  ]),
+});

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#FAF8EF">
+  <title>Line Tangle — Cozy String Art Puzzle</title>
+  <link rel="icon" href="assets/hero_butterfly.png">
+  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="popups.css?v=1">
+  <script defer src="splash.js?v=1"></script>
+  <script type="module" src="app.mjs?v=1"></script>
+</head>
+<body>
+  <div class="panorama-bg" aria-hidden="true"></div>
+  <div id="app-frame">
+    <section id="screen-home" class="screen" aria-label="Home"></section>
+    <section id="screen-shop" class="screen" hidden aria-label="Shop"></section>
+    <section id="screen-toys" class="screen" hidden aria-label="Gallery and Levels"></section>
+
+    <section id="screen-play" class="screen" hidden aria-label="Gameplay">
+      <header class="play-hud">
+        <div class="hud-top-row">
+          <button id="hud-pause" class="hud-pause-btn" type="button" aria-label="Pause">
+            <img src="assets/icon_pause.png" alt="Pause" width="40" height="40">
+          </button>
+          <div class="hud-hearts" id="hud-hearts" aria-label="Remaining hearts">
+            <img class="heart-ico" src="assets/icon_heart.png" alt="" width="24" height="24">
+            <img class="heart-ico" src="assets/icon_heart.png" alt="" width="24" height="24">
+            <img class="heart-ico" src="assets/icon_heart.png" alt="" width="24" height="24">
+          </div>
+          <div id="hud-level-pill" class="hud-level-pill">Lv 1</div>
+        </div>
+
+        <div class="hud-sub-row">
+          <span id="hud-diff-badge" class="hud-diff-badge" hidden>EXTRA HARD</span>
+          <span id="hud-pattern-name" class="hud-pattern-name">First Stitch</span>
+        </div>
+
+        <div class="hud-progress-track">
+          <div id="hud-progress-fill" class="hud-progress-fill" style="width:0%"></div>
+        </div>
+        <div id="hud-fps" class="hud-fps" hidden>-- FPS</div>
+      </header>
+
+      <div id="play-stage" class="play-stage">
+        <canvas id="board-canvas"></canvas>
+        <div id="hud-zoom-tip" class="hud-zoom-tip" hidden>Pinch or scroll to zoom closely into crossings</div>
+      </div>
+
+      <footer class="play-dock">
+        <button id="btn-hint" class="tool-pill hint-pill" type="button">
+          <img src="assets/icon_hint.png" alt="" width="26" height="26">
+          <span>Hint</span>
+          <span id="hint-badge" class="hint-badge">2</span>
+        </button>
+        <button id="btn-zoom-out" class="tool-pill" type="button" aria-label="Zoom out">
+          <span class="tool-ico">－</span>
+          <small>Zoom</small>
+        </button>
+        <button id="btn-zoom-fit" class="tool-pill" type="button" aria-label="Reset zoom">
+          <span id="zoom-label" class="tool-ico">100%</span>
+          <small>Fit</small>
+        </button>
+        <button id="btn-zoom-in" class="tool-pill" type="button" aria-label="Zoom in">
+          <span class="tool-ico">＋</span>
+          <small>Zoom</small>
+        </button>
+      </footer>
+
+      <canvas id="play-overlay" aria-hidden="true"></canvas>
+    </section>
+
+    <section id="splash" aria-label="Loading">
+      <div class="splash-card">
+        <img class="splash-hero" src="assets/hero_butterfly.png" alt="Line Tangle" width="196" height="196">
+      </div>
+      <div class="cozy-logo">
+        <span class="cozy-logo-top">Line</span>
+        <span class="cozy-logo-bot">
+          <i style="color:#f59e0b">T</i><i style="color:#ec4899">a</i><i style="color:#22c55e">n</i><i style="color:#2563eb">g</i><i style="color:#8b5cf6">l</i><i style="color:#f97316">e</i>
+        </span>
+      </div>
+      <div class="splash-foot">
+        <div id="splash-status" role="status">Unraveling threads…</div>
+        <div class="splash-bar"><div id="splash-fill" class="splash-fill"></div></div>
+        <div id="splash-tap" class="splash-tap">Tap anywhere to play</div>
+      </div>
+    </section>
+
+    <div id="curtain" aria-hidden="true">
+      <img src="assets/hero_butterfly.png" alt="" width="88" height="88">
+    </div>
+
+    <dialog id="game-panel" class="plush-popup" aria-labelledby="panel-title">
+      <div class="popup-wrap">
+        <h2 class="popup-ribbon" id="panel-title">Notice</h2>
+        <form class="popup-close-form"><button type="button" class="popup-close" aria-label="Close">×</button></form>
+        <div class="panel-body"></div>
+        <div class="panel-actions"></div>
+      </div>
+    </dialog>
+  </div>
+</body>
+</html>

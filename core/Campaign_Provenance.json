@@ -1,0 +1,915 @@
+{
+  "source": "Line Tangle Android 1.1160 APK geometry extracted earlier as TLS1/TGL7 splines",
+  "cachedAssetSha256": "4625d64de02eed4b9afe91c59d70399a140ab427581861f57f01e2e3f06d4677",
+  "countV3": 10,
+  "addedV4": 90,
+  "poolAfterFilter": {
+    "Warm-up": 6,
+    "Overlap": 23,
+    "Pattern": 135,
+    "Detail": 170,
+    "Dense": 246
+  },
+  "levels": [
+    {
+      "h5Level": 11,
+      "source": "level271",
+      "sourceRows": 9,
+      "h5Ribbons": 9,
+      "discardedRows": 0,
+      "difficultyBand": "Warm-up",
+      "geometrySha256": "1b937a47718db651ce280d84db5b3d6d7332dedd4ac8d89975e1b643d87cbf47",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 12,
+      "source": "level276",
+      "sourceRows": 12,
+      "h5Ribbons": 12,
+      "discardedRows": 0,
+      "difficultyBand": "Warm-up",
+      "geometrySha256": "a84a2d76071904c3400d7335944cde8660fc252252e4ec850edda85aae34fca6",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 13,
+      "source": "level316",
+      "sourceRows": 12,
+      "h5Ribbons": 12,
+      "discardedRows": 0,
+      "difficultyBand": "Warm-up",
+      "geometrySha256": "cb367ef1a6112a519adef8e7f2a060718ed99fd82d89dba49fcba9cf07ba52ae",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 14,
+      "source": "level338",
+      "sourceRows": 12,
+      "h5Ribbons": 12,
+      "discardedRows": 0,
+      "difficultyBand": "Warm-up",
+      "geometrySha256": "39999cbd29336a22e9e7c1651a026bb755563c9b567f3ad7d823339b25e1b160",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 15,
+      "source": "level249",
+      "sourceRows": 13,
+      "h5Ribbons": 13,
+      "discardedRows": 0,
+      "difficultyBand": "Warm-up",
+      "geometrySha256": "fe60620750ff2e5c1dca5a703287dce9c2bdbb62b3d83bd1f5a45f975cad27dc",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 16,
+      "source": "level339",
+      "sourceRows": 13,
+      "h5Ribbons": 13,
+      "discardedRows": 0,
+      "difficultyBand": "Warm-up",
+      "geometrySha256": "8651bc7634d7b164c955da3774e4a3eabd7e191084f5494b64b21d945674955f",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 17,
+      "source": "level251",
+      "sourceRows": 14,
+      "h5Ribbons": 14,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "efa1245ac6ffa2ff1fe20c8917820aaef0d97bd753cfaa5557c19f5cf074ddc9",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 18,
+      "source": "level328",
+      "sourceRows": 14,
+      "h5Ribbons": 14,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "2bb4e9e46b286aee84a741a3fbc91c8baf7a35cc3821bb45c9a65ec78ae30907",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 19,
+      "source": "level341",
+      "sourceRows": 15,
+      "h5Ribbons": 15,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "10e7bc596050314e76dee8fe222e463eaa83af4c9f9d61ca07148375d48f37fe",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 20,
+      "source": "level329",
+      "sourceRows": 16,
+      "h5Ribbons": 16,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "1b77c2ccd30851d775345b342ce17100e09736f643baa057d37024e2adc15818",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 21,
+      "source": "level253",
+      "sourceRows": 17,
+      "h5Ribbons": 17,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "d17cfbf1f3123589434a277f40e1b015be109c9b1dc5bed59f448a852ae9a476",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 22,
+      "source": "level481",
+      "sourceRows": 17,
+      "h5Ribbons": 17,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "727e1a02533ba115c218f2d64844996d861a61d09ba6cfd079a5ee3a51e4f932",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 23,
+      "source": "level585",
+      "sourceRows": 17,
+      "h5Ribbons": 17,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "08a282e3b413b745947f40db8616b3dcb8dbc904703613dc6d3d5468c3904714",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 24,
+      "source": "level250",
+      "sourceRows": 19,
+      "h5Ribbons": 19,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "613861831b7588b768956ac1db2587eeddf85919b06dac9ac1973210f8ab8a11",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 25,
+      "source": "level295",
+      "sourceRows": 19,
+      "h5Ribbons": 19,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "b55776761f066ea5544b35f0a9aa9536df0b5342d2dc5b445c09f1832c674368",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 26,
+      "source": "level340",
+      "sourceRows": 19,
+      "h5Ribbons": 19,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "a5511bbcfbcf00bb0458d1d62d438dd7bdbc613a350d4ce59a32e493ac6f27e8",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 27,
+      "source": "level459",
+      "sourceRows": 19,
+      "h5Ribbons": 19,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "98f9c160cfa5c91d0196c32d98dd807beac021d3d64bfa49fc2e3bba34997b07",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 28,
+      "source": "level675",
+      "sourceRows": 19,
+      "h5Ribbons": 19,
+      "discardedRows": 0,
+      "difficultyBand": "Overlap",
+      "geometrySha256": "abb02b4822d75e28bbd782271788a60d62fa64dd78899eb6feded6d05ca3518d",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 29,
+      "source": "level284",
+      "sourceRows": 20,
+      "h5Ribbons": 20,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "3d920a56dcebc562526ff3231bc16ec272230f047e7710149c894764bd43e6d0",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 30,
+      "source": "level417",
+      "sourceRows": 20,
+      "h5Ribbons": 20,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "991143a4486a6da7ae24908d5f3b4351b119a8d270e5527d395b38a7b9dc5402",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 31,
+      "source": "level526",
+      "sourceRows": 20,
+      "h5Ribbons": 20,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "463ce4f02c2312d9da1cfc522752f3b724212899f51c2c74e1bebb7db502c34a",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 32,
+      "source": "level681",
+      "sourceRows": 20,
+      "h5Ribbons": 20,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "cf3d330ac00d0cda3d2cce4837562209147a8782cd13b4dffabafdf16c9f4599",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 33,
+      "source": "level500",
+      "sourceRows": 21,
+      "h5Ribbons": 21,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "5c0d18afa264e22eeacd9f38d4b80910f5e73cf5376e79cc3e86e1ec21418058",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 34,
+      "source": "level605",
+      "sourceRows": 21,
+      "h5Ribbons": 21,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "b17df8a387e01a4c148beb1df4391542f26910b6cff47339d96ee4450c30b00a",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 35,
+      "source": "level343",
+      "sourceRows": 22,
+      "h5Ribbons": 22,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "4489d7efe3c5c55b2a21cd877c14d78820de005db62667beaa2d322e56290866",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 36,
+      "source": "level538",
+      "sourceRows": 22,
+      "h5Ribbons": 22,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "7033043c2ad09852d493ca8130a35a5c14627b6e2a1223fab91fe86c60408d26",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 37,
+      "source": "level762",
+      "sourceRows": 22,
+      "h5Ribbons": 22,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "9ed4c94d046df0a761105e8d6c460174e827df3165a09c52fb58006016703905",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 38,
+      "source": "level336",
+      "sourceRows": 23,
+      "h5Ribbons": 23,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "22bb6ef0e3e13ba7d5fdb2744ab17a855ca1e76bf313a82a85082aedbdd4c22a",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 39,
+      "source": "level603",
+      "sourceRows": 23,
+      "h5Ribbons": 23,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "ff072796a8e1d5642b6516e2f0974636dd2019bf81226e6a7f7b7edfbb8de041",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 40,
+      "source": "level278",
+      "sourceRows": 24,
+      "h5Ribbons": 24,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "47167b2a2636b692a034f50cc99090e87f91cd3fad01151edaa5cca70c893c82",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 41,
+      "source": "level624",
+      "sourceRows": 24,
+      "h5Ribbons": 24,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "215c80674bc7b2df25050b70cd8fad7f05979d0c10fc9c71dbb76fa972a4bdc5",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 42,
+      "source": "level790",
+      "sourceRows": 24,
+      "h5Ribbons": 24,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "b52bdf73bfd37b6f46a69adde443194d073c015b5585e0f9c8cfce811fa7117a",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 43,
+      "source": "level418",
+      "sourceRows": 25,
+      "h5Ribbons": 25,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "234bcab9c7b138c0e4c2469a2d7e784ad81e153bf1b74dbc59e2a3f4d711a409",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 44,
+      "source": "level598",
+      "sourceRows": 25,
+      "h5Ribbons": 25,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "21aff51659712eb99cceb6f18dced0f880fbed4574bed7a43ed75faebd342968",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 45,
+      "source": "level766",
+      "sourceRows": 25,
+      "h5Ribbons": 25,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "0c171b60dbbe9eac1e825ced56f07a768b2bbdbd98a3cf4d0ca270c21062eba6",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 46,
+      "source": "level922",
+      "sourceRows": 25,
+      "h5Ribbons": 25,
+      "discardedRows": 0,
+      "difficultyBand": "Pattern",
+      "geometrySha256": "413a53cde95979e3b57475198f21f946f4bd842d8ec72bb149d37908f7b46991",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 47,
+      "source": "level198",
+      "sourceRows": 26,
+      "h5Ribbons": 26,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "03fb5442f9db0ff0db64953eaed0e253285f4a53efb28cfa8c0f280ed60b304c",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 48,
+      "source": "level434",
+      "sourceRows": 26,
+      "h5Ribbons": 26,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "00c839bad45ce2db52a4e47bcfe8e8b097ae2d121a2a9776586a1afb010ae183",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 49,
+      "source": "level688",
+      "sourceRows": 26,
+      "h5Ribbons": 26,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "5082134d4b76db7529ef1edbbaf88a736b86d30bffe8bf45037ed251a7c01578",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 50,
+      "source": "level899",
+      "sourceRows": 26,
+      "h5Ribbons": 26,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "65dfeebdeddc95ddc902c3275f24f1ef3d1bcaab4942a9abcb50d2b76d219b89",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 51,
+      "source": "level444",
+      "sourceRows": 27,
+      "h5Ribbons": 27,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "a77a39953aa02dccf01cd1d9559c29e35728349d72344a2bb7d34b93d8b73257",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 52,
+      "source": "level637",
+      "sourceRows": 27,
+      "h5Ribbons": 27,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "ba52b107ae265b7ab373f5a9dc666df14bd49442190ffca69a7a1f8f3361e576",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 53,
+      "source": "level254",
+      "sourceRows": 28,
+      "h5Ribbons": 28,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "0fd3e93dbb20f68f200767d238a32b5edbaea3ff70441ba413d76e55bac056d4",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 54,
+      "source": "level442",
+      "sourceRows": 28,
+      "h5Ribbons": 28,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "9b385c58aa8ee85f889e6a827ff8c7e2d476add1fdfea3854abd943f04c34855",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 55,
+      "source": "level750",
+      "sourceRows": 28,
+      "h5Ribbons": 28,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "284ddc56f601d5d6fb337b70436fe2130adeab07d2b4100a4e25cedaab7f01bb",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 56,
+      "source": "level422",
+      "sourceRows": 29,
+      "h5Ribbons": 29,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "8906c87fbed8ee1db1610e8d69ba72134d74b76ccbbe63d6fcaf9ab866ea0564",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 57,
+      "source": "level627",
+      "sourceRows": 29,
+      "h5Ribbons": 29,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "8d72dc61caf626f2e309bf6aee334b2db6860e925103ab626462c899807164f7",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 58,
+      "source": "level875",
+      "sourceRows": 29,
+      "h5Ribbons": 29,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "4c352321d6b96949f06128693522714d775b73206921c91c3780c21a4bb61018",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 59,
+      "source": "level401",
+      "sourceRows": 30,
+      "h5Ribbons": 30,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "1b5fd5788b561bb2e33a554fd34ca0d051461cd9ba1df8f3a22cdad6799cdff4",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 60,
+      "source": "level626",
+      "sourceRows": 30,
+      "h5Ribbons": 30,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "d3e8f06bb6bc2ba529eb645e695d62e560e684bd8a43a105394f5102b872ff73",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 61,
+      "source": "level891",
+      "sourceRows": 30,
+      "h5Ribbons": 30,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "d1a1114cb0024a3c02860eb9dc7a9937145f34f8090ce8de5fab1bcc7fb409b0",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 62,
+      "source": "level472",
+      "sourceRows": 31,
+      "h5Ribbons": 31,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "be4afdf4a34c92cdbb9946167010d8c19e2e769ab23517e04b50a361a1acb5f2",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 63,
+      "source": "level839",
+      "sourceRows": 31,
+      "h5Ribbons": 31,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "1b3630bb1935cf06a5f4dc14c0c56e81419d317c9c686b7a980a3f52ab0f7984",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 64,
+      "source": "level438",
+      "sourceRows": 32,
+      "h5Ribbons": 32,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "ec1e93ed3422f660432fe6be12e50b0f40f113b55cef45600a38dbb21372ed5c",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 65,
+      "source": "level777",
+      "sourceRows": 32,
+      "h5Ribbons": 32,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "b7ece533419a41ee44a74f7ea58dca1947f8fa63b3bb47749e9d45641e79594d",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 66,
+      "source": "level900",
+      "sourceRows": 33,
+      "h5Ribbons": 33,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "21aa15ea5e854622052b3b4f8147bc85768d1daa5c180223588911760cf20f96",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 67,
+      "source": "level486",
+      "sourceRows": 34,
+      "h5Ribbons": 34,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "525e517191f9620340d42c25161ce2411c47d4854624ef32bdc4f923f3ed5753",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 68,
+      "source": "level840",
+      "sourceRows": 34,
+      "h5Ribbons": 34,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "72a77cdca0a65c195bf832ddf2bf32b76ecc19f98a3e57eaf392887fb87b20b0",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 69,
+      "source": "level1101",
+      "sourceRows": 34,
+      "h5Ribbons": 34,
+      "discardedRows": 0,
+      "difficultyBand": "Detail",
+      "geometrySha256": "2195c48e062c1b87387b4d6d41f3a43640fd61f382b7d240e77eca58c414b3ef",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 70,
+      "source": "level412",
+      "sourceRows": 35,
+      "h5Ribbons": 35,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "2469dbadb74b55281af1dc124f8990e39f742c2499befb7f86e00a1127f2a874",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 71,
+      "source": "level740",
+      "sourceRows": 35,
+      "h5Ribbons": 35,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "a37ae243322bbddb326f93a5f5870d16e28a7b362ef95f60558a4574ff1e30ca",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 72,
+      "source": "level912",
+      "sourceRows": 35,
+      "h5Ribbons": 35,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "48b3a26fe07f9e78f3b3ddbeb3ba3459f1ecf5734dd9c3ba0c4d830b249e6a53",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 73,
+      "source": "level937",
+      "sourceRows": 35,
+      "h5Ribbons": 35,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "ac1c3f7843f0b539a118fe4e88aa095a7f20267dc5768e8f715caba4e41e1d35",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 74,
+      "source": "level1005",
+      "sourceRows": 35,
+      "h5Ribbons": 35,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "258852d82b5d1a15bc60d8d557ff87613ef754a4f72c25556bf2f9b31351284f",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 75,
+      "source": "level1085",
+      "sourceRows": 35,
+      "h5Ribbons": 35,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "803c7521521fe81d18d6ae19fe5cfd82524f067e3a620d896c9c51e67c363f66",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 76,
+      "source": "level1127",
+      "sourceRows": 35,
+      "h5Ribbons": 35,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "ab487171719a3a04e9d5cfe71d6508c6c2dd1893fcea83b24ff5b65bcc0f3013",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 77,
+      "source": "level795",
+      "sourceRows": 36,
+      "h5Ribbons": 36,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "ed35d075d499e5499b403a4cd4f525b66560688bb8e0a97a0475158692556029",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 78,
+      "source": "level951",
+      "sourceRows": 36,
+      "h5Ribbons": 36,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "67605ad2a96afafbe2d3cecbeb8d7d392ca985439d1974cc564c0df1e57b1a37",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 79,
+      "source": "level1046",
+      "sourceRows": 36,
+      "h5Ribbons": 36,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "73c66f984cea7bbd645c194d182fe8b17fce85871721b3091f3953a8f2e8674a",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 80,
+      "source": "level468",
+      "sourceRows": 37,
+      "h5Ribbons": 37,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "5baf09e2374d22a36e9158d02df9f9ddad4a784d7b2bcf338a301227b469ace0",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 81,
+      "source": "level1049",
+      "sourceRows": 37,
+      "h5Ribbons": 37,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "e5c18d1d6bc46d07b2ff0d60e5dddb27638c5dc5052cd9abe2505e0fb85d5d00",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 82,
+      "source": "level446",
+      "sourceRows": 38,
+      "h5Ribbons": 38,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "14c4cb5e8fd6203fe4e7579f125f7b0a1d07fc664a311abe2d97f542b2b328fc",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 83,
+      "source": "level972",
+      "sourceRows": 38,
+      "h5Ribbons": 38,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "c5cb50106d63d4e1ba8e6f507410a6bb3db693ec28899d9691c9383a70ac6ed1",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 84,
+      "source": "level263",
+      "sourceRows": 39,
+      "h5Ribbons": 39,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "c4569f2f2957f263e3d9f66aef31497962eab929f6ee40c04490181defd60263",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 85,
+      "source": "level938",
+      "sourceRows": 39,
+      "h5Ribbons": 39,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "8e7188f3600e5d1f301772efd5ad4b209cdf9078538c5f0dacf92a093f7308b8",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 86,
+      "source": "level248",
+      "sourceRows": 40,
+      "h5Ribbons": 40,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "b4293eb35c75d82978ae2185e181ffd3e454afecac784096e10bdcf3de5e6601",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 87,
+      "source": "level947",
+      "sourceRows": 40,
+      "h5Ribbons": 40,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "42f754da6fd0ecd02de472c5c2881b587ac7181dd5afccc06ed5d866662d5753",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 88,
+      "source": "level1122",
+      "sourceRows": 40,
+      "h5Ribbons": 40,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "d182ae5b42acb63524b5375f7f7594bd856472a4f435fc3bce874ff603dd49bc",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 89,
+      "source": "level1071",
+      "sourceRows": 41,
+      "h5Ribbons": 41,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "1baa302d7136a2121fd54730e6fb82fb4ce560dff578ec6e92e3c9134212703a",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 90,
+      "source": "level843",
+      "sourceRows": 42,
+      "h5Ribbons": 42,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "6f18e89a735f0f97582f43d4eab5a0dfd9083492536e232dbdaa051044c207bb",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 91,
+      "source": "level1134",
+      "sourceRows": 42,
+      "h5Ribbons": 42,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "998ce9ce79845f708fea4a73170fb4509c6c2bf530e085893e22b5c540954f88",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 92,
+      "source": "level709",
+      "sourceRows": 44,
+      "h5Ribbons": 44,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "c5554492720e6657b565786af03c33a41ef52e2fad9d2935ca20aeab5e3192cd",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 93,
+      "source": "level440",
+      "sourceRows": 45,
+      "h5Ribbons": 45,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "a9182ed71f1b69adaced42bfabe5e3902e20213acd5922221dfb20c1f32021d1",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 94,
+      "source": "level1124",
+      "sourceRows": 45,
+      "h5Ribbons": 45,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "cdc60768962839e47a033d912b966bdc6a243b77d6565d57baec44f148c444df",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 95,
+      "source": "level367",
+      "sourceRows": 47,
+      "h5Ribbons": 47,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "da73afedbde5d8277045c6fd687270d8b027c25eed19f9029c14babb2e890a1f",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 96,
+      "source": "level485",
+      "sourceRows": 48,
+      "h5Ribbons": 48,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "46fc87a6c1898a7b2055f19d5b2ec5abc494b3ed0c60752e5eb6384534b56f31",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 97,
+      "source": "level383",
+      "sourceRows": 49,
+      "h5Ribbons": 49,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "a491521d46cec4026b000422bbd85835d9862069761113a5d9a757c0ead6e598",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 98,
+      "source": "level973",
+      "sourceRows": 50,
+      "h5Ribbons": 50,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "34e797136500847f66b32818fa8bc0b7b94052c0793a3ddeb3785c666bf118cf",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 99,
+      "source": "level574",
+      "sourceRows": 51,
+      "h5Ribbons": 51,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "1d7aba6597863b49861eac73b7b0d56882649f45c261790b6c1281c28c35fffa",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    },
+    {
+      "h5Level": 100,
+      "source": "level967",
+      "sourceRows": 51,
+      "h5Ribbons": 51,
+      "discardedRows": 0,
+      "difficultyBand": "Dense",
+      "geometrySha256": "ea7601096413bb1cbc088b4ce63c350f33124eecb563dd0686e310fcebc2d9e6",
+      "layering": "H5 extraction order; crossing rules reconstructed"
+    }
+  ]
+}
