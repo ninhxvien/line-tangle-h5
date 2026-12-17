@@ -1,6 +1,7 @@
 import { GAME_CONFIG } from './config.mjs';
 import { nextUncompleted, isLevelUnlocked } from './flow-state.mjs';
 import { SHOP_ITEMS, FREE_COIN_COOLDOWN_MS, formatCountdownMMSS } from './player.mjs';
+import { svgIcon } from './ui-icons.mjs';
 
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -49,15 +50,15 @@ function buildTopBar({ player, lifeDisplay, onLives, onShop, onSettings }) {
 function buildDock({ activeTab, onSwitchTab, onDaily }) {
   const nav = el('nav', 'bottom-dock');
   const tabs = [
-    ['home', '⌂', 'Home'],
-    ['toys', '🖼', 'Gallery'],
-    ['daily', '★', 'Daily'],
-    ['shop', '🛍', 'Shop'],
+    ['home', 'home', 'Home'],
+    ['toys', 'gallery', 'Gallery'],
+    ['daily', 'daily', 'Daily'],
+    ['shop', 'shop', 'Shop'],
   ];
-  for (const [id, icon, label] of tabs) {
+  for (const [id, iconName, label] of tabs) {
     const btn = el('button', `dock-tab${activeTab === id ? ' active' : ''}`);
     btn.type = 'button';
-    btn.append(el('span', '', icon), el('span', '', label));
+    btn.append(svgIcon(iconName, 20), el('span', '', label));
     btn.addEventListener('click', () => (id === 'daily' ? onDaily() : onSwitchTab(id)));
     nav.append(btn);
   }
@@ -97,15 +98,16 @@ export function renderHome({ root, player, dailyStatus, lifeDisplay, actions }) 
   card.append(img('assets/hero_butterfly.png', 'Line Tangle String Art'));
   card.addEventListener('click', actions.onProfile);
 
-  const playBtn = el('button', 'play-cta', '▶ PLAY');
+  const playBtn = el('button', 'play-cta');
   playBtn.type = 'button';
+  playBtn.append(svgIcon('play', 22), el('span', '', 'PLAY'));
   playBtn.addEventListener('click', () => actions.onPlayLevel(nextLvl));
 
   const dailyBtn = el('button', 'daily-pill-btn');
   dailyBtn.type = 'button';
   const dMeta = el('span', 'daily-pill-meta');
   dMeta.append(el('strong', '', 'Daily Challenge'), el('small', '', dailyStatus.canClaim ? 'NEW PUZZLE & BONUS' : 'PLAY TODAY\'S PUZZLE'));
-  dailyBtn.append(img('assets/icon_daily.png', 'Daily'), dMeta);
+  dailyBtn.append(img('assets/icon_daily.png', 'Daily'), dMeta, svgIcon('chevronRight', 18, 'ui-svg daily-chevron'));
   if (dailyStatus.canClaim) dailyBtn.append(el('span', 'badge-dot'));
   dailyBtn.addEventListener('click', actions.onDaily);
 
@@ -124,8 +126,14 @@ export function renderShop({ root, player, lifeDisplay, now = Date.now(), action
   const list = el('div', 'shop-list');
   let freeBtn = null;
 
+  const tagMap = {
+    unlimited_15m: { text: 'POPULAR', cls: 'amber' },
+    free_coins: { text: 'FREE', cls: '' },
+  };
+
   for (const item of Object.values(SHOP_ITEMS)) {
     const card = el('div', 'shop-card');
+    if (tagMap[item.id]) card.append(el('span', `shop-card-tag ${tagMap[item.id].cls}`, tagMap[item.id].text));
     const info = el('div');
     info.append(el('h3', '', item.title), el('p', '', item.desc));
     const btn = el('button', `shop-buy-btn${item.cost > 0 ? ' is-coin' : ''}`);
@@ -185,7 +193,10 @@ export function renderToys({ root, player, levels, subTab = 'levels', lifeDispla
     for (const item of GAME_CONFIG.catalog) {
       const ok = unlocked.has(item.id);
       const card = el('div', `toy-card${ok ? '' : ' locked'}`);
-      card.append(el('div', 'toy-card-ico', ok ? item.icon : '❓'), el('strong', '', ok ? item.label : 'Hidden Art'), el('small', '', `Lv.${item.firstLevel}`));
+      const ico = el('div', 'toy-card-ico');
+      if (ok) ico.textContent = item.icon;
+      else ico.append(svgIcon('lock', 22));
+      card.append(ico, el('strong', '', ok ? item.label : 'Hidden Art'), el('small', '', `Lv.${item.firstLevel}`));
       grid.append(card);
     }
     scroll.append(grid);
@@ -195,10 +206,17 @@ export function renderToys({ root, player, levels, subTab = 'levels', lifeDispla
     const grid = el('div', 'levels-grid');
     for (const entry of levels) {
       const ok = isLevelUnlocked(player.progress, entry.level);
-      const cls = done.has(entry.level) ? 'done' : entry.level === nextLvl ? 'current' : ok ? '' : 'locked';
-      const btn = el('button', `lvl-btn ${cls}`, ok ? String(entry.level) : '🔒');
+      const isDone = done.has(entry.level);
+      const cls = isDone ? 'done' : entry.level === nextLvl ? 'current' : ok ? '' : 'locked';
+      const btn = el('button', `lvl-btn ${cls}`);
       btn.type = 'button';
       btn.disabled = !ok;
+      if (ok) {
+        btn.append(el('span', '', String(entry.level)));
+        if (isDone) btn.append(svgIcon('star', 11, 'ui-svg lvl-star'));
+      } else {
+        btn.append(svgIcon('lock', 15));
+      }
       btn.addEventListener('click', () => actions.onPlayLevel(entry.level));
       grid.append(btn);
     }

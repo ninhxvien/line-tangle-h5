@@ -6,10 +6,13 @@
   <meta name="theme-color" content="#FAF8EF">
   <title>Line Tangle — Cozy String Art Puzzle</title>
   <link rel="icon" href="assets/hero_butterfly.png">
-  <link rel="stylesheet" href="style.css?v=1">
-  <link rel="stylesheet" href="popups.css?v=1">
-  <script defer src="splash.js?v=1"></script>
-  <script type="module" src="app.mjs?v=1"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="popups.css?v=2">
+  <script defer src="splash.js?v=2"></script>
+  <script type="module" src="app.mjs?v=2"></script>
 </head>
 <body>
   <div class="panorama-bg" aria-hidden="true"></div>
@@ -50,21 +53,29 @@
 
       <footer class="play-dock">
         <button id="btn-hint" class="tool-pill hint-pill" type="button">
-          <img src="assets/icon_hint.png" alt="" width="26" height="26">
+          <img src="assets/icon_hint.png" alt="" width="25" height="25">
           <span>Hint</span>
           <span id="hint-badge" class="hint-badge">2</span>
         </button>
         <button id="btn-zoom-out" class="tool-pill" type="button" aria-label="Zoom out">
-          <span class="tool-ico">－</span>
-          <small>Zoom</small>
+          <svg class="tool-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/>
+            <path d="M7.5 10.5h6M15.5 15.5l4.5 4.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+          <small>Zoom Out</small>
         </button>
         <button id="btn-zoom-fit" class="tool-pill" type="button" aria-label="Reset zoom">
-          <span id="zoom-label" class="tool-ico">100%</span>
-          <small>Fit</small>
+          <svg class="tool-svg" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <small id="zoom-label">100%</small>
         </button>
         <button id="btn-zoom-in" class="tool-pill" type="button" aria-label="Zoom in">
-          <span class="tool-ico">＋</span>
-          <small>Zoom</small>
+          <svg class="tool-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/>
+            <path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5l4.5 4.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+          <small>Zoom In</small>
         </button>
       </footer>
 
