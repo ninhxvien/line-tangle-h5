@@ -22,14 +22,14 @@ export const SHOP_ITEMS = Object.freeze({
     title: 'Unlimited 15 Min',
     desc: 'Untangle freely without losing hearts.',
     cost: 300,
-    icon: 'assets/icon_daily.png',
+    icon: 'assets/icon_infinity.png',
   }),
   free_coins: Object.freeze({
     id: 'free_coins',
     title: 'Cozy Coin Gift',
     desc: `Claim +${FREE_COIN_AMOUNT} free coins every 5 min.`,
     cost: 0,
-    icon: 'assets/icon_coin.png',
+    icon: 'assets/icon_gift.png',
   }),
 });
 

@@ -147,7 +147,11 @@ export function createPopupManager({ audio } = {}) {
     },
     openPausePopup({ levelLabel, settings, moves, unlimited, onToggle, onResume, onRestart, onHome }) {
       const frag = document.createDocumentFragment();
-      frag.append(el('div', 'popup-badge-pill', levelLabel), buildToggles(settings, onToggle));
+      const head = el('div', 'popup-hero-row');
+      head.append(img('assets/hero_butterfly.png', ''), el('div', 'popup-badge-pill', levelLabel));
+      const tray = el('div', 'popup-tray');
+      tray.append(buildToggles(settings, onToggle));
+      frag.append(head, tray);
       const pair = el('div', 'pause-pair');
       const rBtn = el('button', 'plush-action blue');
       rBtn.type = 'button'; rBtn.append(svgIcon('retry', 17), el('span', '', 'Restart'));
@@ -169,8 +173,11 @@ export function createPopupManager({ audio } = {}) {
     },
     openSettingsPopup({ settings, currentLevel, maxLevel, onToggle, onToggleFps, onJumpLevel, onResetProgress }) {
       const frag = document.createDocumentFragment();
-      frag.append(buildToggles(settings, onToggle));
-      const extra = el('div', 'settings-extra');
+      const head = el('div', 'popup-hero-row');
+      head.append(img('assets/icon_settings.png', ''), el('div', 'popup-badge-pill', 'Audio & Theme'));
+      const tray1 = el('div', 'popup-tray');
+      tray1.append(buildToggles(settings, onToggle));
+      const extra = el('div', 'popup-tray');
       const row1 = el('div', 'settings-row');
       const fpsBtn = el('button', 'mini-btn', settings.showFps ? 'FPS: ON' : 'FPS: OFF');
       fpsBtn.type = 'button';
@@ -196,18 +203,26 @@ export function createPopupManager({ audio } = {}) {
         dismissHandler = null; closePopup(onResetProgress);
       });
       extra.append(row1, resetBtn);
-      frag.append(extra);
+      frag.append(head, tray1, extra);
       openPanel({ title: 'Settings', kind: 'settings', content: frag, actions: [{ label: 'Done', tone: 'green' }] });
     },
     openWinPopup({ levelLabel, patternName, moves, mistakes, awarded, firstCompletion, isLastLevel, onNext, onHome }) {
       const box = el('div', 'popup-story');
+      const stars = el('div', 'popup-stars');
+      const count = mistakes === 0 ? 3 : mistakes === 1 ? 2 : 1;
+      for (let i = 0; i < 3; i++) stars.append(svgIcon('star', i === 1 ? 30 : 23, `ui-svg p-star${i < count ? '' : ' off'}`));
+      const kpis = el('div', 'popup-kpi-grid');
+      const k1 = el('div', 'popup-kpi'); k1.append(el('strong', '', String(moves)), el('span', '', 'Total Moves'));
+      const k2 = el('div', 'popup-kpi'); k2.append(el('strong', '', mistakes === 0 ? 'Perfect' : `${mistakes} Bump${mistakes > 1 ? 's' : ''}`), el('span', '', 'Accuracy'));
+      kpis.append(k1, k2);
       const pill = el('div', 'popup-coin-pill');
       pill.append(img('assets/icon_coin.png', 'Coins'), el('span', '', `+${awarded} COINS`));
       box.append(
-        artWrap('assets/hero_butterfly.png', 'Completed Art'),
-        el('p', 'popup-note', `${levelLabel} · ${patternName}`),
+        artWrap('assets/icon_trophy.png', 'Victory'),
+        stars,
+        el('div', 'popup-badge-pill', `${levelLabel} · ${patternName}`),
+        kpis,
         pill,
-        el('p', 'popup-sub', `${moves} moves · ${mistakes === 0 ? 'Flawless clear!' : `${mistakes} bump${mistakes > 1 ? 's' : ''}`}`),
         el('p', 'popup-sub', firstCompletion ? 'First completion reward!' : 'Replay bonus')
       );
       openPanel({
@@ -225,9 +240,10 @@ export function createPopupManager({ audio } = {}) {
       const box = el('div', 'popup-story');
       box.append(
         artWrap('assets/icon_heart.png', 'Hearts'),
+        el('div', 'popup-badge-pill', levelLabel),
         el('p', 'popup-note', 'No hearts left!'),
         el('p', 'popup-sub', 'Clear top ribbons crossing over blocked lines first.'),
-        el('p', 'popup-sub', `${levelLabel} · ${coins.toLocaleString()} Coins`)
+        el('p', 'popup-sub', `Balance: ${coins.toLocaleString()} Coins`)
       );
       openPanel({
         title: 'Out of Hearts',
@@ -245,6 +261,8 @@ export function createPopupManager({ audio } = {}) {
     },
     openDailyPopup({ status, onClaim, onPlayDaily }) {
       const box = el('div', 'popup-story');
+      const head = el('div', 'popup-hero-row');
+      head.append(img('assets/icon_gift.png', 'Daily Gift'), el('div', 'popup-badge-pill', `Streak · ${status.streak} Day${status.streak === 1 ? '' : 's'}`));
       const grid = el('div', 'daily-grid');
       status.rewards.forEach((amt, idx) => {
         const cell = el('div', 'daily-cell');
@@ -253,7 +271,7 @@ export function createPopupManager({ audio } = {}) {
         cell.append(el('span', '', `Day ${idx + 1}`), img('assets/icon_coin.png', ''), el('b', '', `+${amt}`));
         grid.append(cell);
       });
-      box.append(el('div', 'popup-badge-pill', `Streak · ${status.streak} Day${status.streak === 1 ? '' : 's'}`), grid, el('p', 'popup-sub', status.canClaim ? `Claim +${status.rewards[status.dayIndex]} Coins today!` : 'Daily bonus claimed · Try today\'s Extra Hard board!'));
+      box.append(head, grid, el('p', 'popup-sub', status.canClaim ? `Claim +${status.rewards[status.dayIndex]} Coins today!` : 'Daily bonus claimed · Try today\'s Extra Hard board!'));
       const actions = [];
       if (status.canClaim) actions.push({ label: `Claim +${status.rewards[status.dayIndex]}`, tone: 'amber', act: onClaim });
       actions.push({ label: 'Play Daily Puzzle', icon: 'play', tone: 'green', act: onPlayDaily });
@@ -261,14 +279,16 @@ export function createPopupManager({ audio } = {}) {
     },
     openLivesPopup({ display, coins, onRefill, onOpenShop }) {
       const box = el('div', 'popup-story');
+      const tray = el('div', 'popup-tray');
       const row = el('div', 'popup-life-row');
       for (let i = 0; i < 5; i++) {
         row.append(img('assets/icon_heart.png', '', (!display.unlimited && i >= display.lives) ? 'off' : ''));
       }
       const main = el('p', 'popup-note', display.unlimited ? `Unlimited (${display.sub})` : `${display.lives} / 5 Hearts`);
       const sub = el('p', 'popup-sub', display.isFull ? 'Hearts are full!' : `Next heart in ${display.sub}`);
+      tray.append(row, main, sub);
       liveLifeEls = { main, sub };
-      box.append(artWrap('assets/icon_heart.png', 'Hearts'), row, main, sub);
+      box.append(artWrap('assets/icon_heart.png', 'Hearts'), tray);
       const actions = !display.isFull && !display.unlimited
         ? [{ label: 'Refill Full · 150 Coins', tone: 'green', disabled: coins < 150, act: onRefill }, { label: 'Open Shop', icon: 'shop', tone: 'amber', act: onOpenShop }]
         : [{ label: 'Great!', tone: 'green' }];
@@ -283,7 +303,10 @@ export function createPopupManager({ audio } = {}) {
       const k1 = el('div', 'popup-kpi'); k1.append(el('strong', '', `${stats.completed}/${stats.totalLevels}`), el('span', '', 'Puzzles Solved'));
       const k2 = el('div', 'popup-kpi'); k2.append(el('strong', '', `${stats.unlocked}/${stats.catalogTotal}`), el('span', '', 'Gallery Art'));
       kpis.append(k1, k2);
-      box.append(artWrap('assets/hero_butterfly.png', 'Profile'), input, err, kpis);
+      const meter = el('div', 'popup-meter');
+      const fill = el('i'); fill.style.width = `${Math.round((stats.completed / Math.max(1, stats.totalLevels)) * 100)}%`;
+      meter.append(fill);
+      box.append(artWrap('assets/hero_butterfly.png', 'Profile'), input, err, kpis, meter);
       openPanel({
         title: 'Crafter Profile',
         kind: 'profile',

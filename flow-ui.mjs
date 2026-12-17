@@ -50,15 +50,15 @@ function buildTopBar({ player, lifeDisplay, onLives, onShop, onSettings }) {
 function buildDock({ activeTab, onSwitchTab, onDaily }) {
   const nav = el('nav', 'bottom-dock');
   const tabs = [
-    ['home', 'home', 'Home'],
-    ['toys', 'gallery', 'Gallery'],
-    ['daily', 'daily', 'Daily'],
-    ['shop', 'shop', 'Shop'],
+    ['home', 'assets/tab_home.png', 'Home'],
+    ['toys', 'assets/tab_gallery.png', 'Gallery'],
+    ['daily', 'assets/icon_daily.png', 'Daily'],
+    ['shop', 'assets/tab_shop.png', 'Shop'],
   ];
-  for (const [id, iconName, label] of tabs) {
+  for (const [id, iconSrc, label] of tabs) {
     const btn = el('button', `dock-tab${activeTab === id ? ' active' : ''}`);
     btn.type = 'button';
-    btn.append(svgIcon(iconName, 20), el('span', '', label));
+    btn.append(img(iconSrc, label), el('span', '', label));
     btn.addEventListener('click', () => (id === 'daily' ? onDaily() : onSwitchTab(id)));
     nav.append(btn);
   }
