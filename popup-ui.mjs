@@ -98,27 +98,32 @@ export function createPopupManager({ audio } = {}) {
     }
   }
 
-  function buildToggles(settings, onToggle) {
-    const row = el('div', 'settings-orbs');
-    for (const [key, label, iconOn, iconOff] of [
-      ['sound', 'Sound', 'soundOn', 'soundOff'],
-      ['music', 'Music', 'musicOn', 'musicOff'],
-      ['vibration', 'Vibrate', 'vibrateOn', 'vibrateOff'],
-      ['darkMode', 'Dark', 'moon', 'sun'],
+  function buildSettingsRows(settings, onToggle) {
+    const list = el('div', 'video-settings-list');
+    for (const [key, label, icon] of [
+      ['sound', 'Sounds', 'soundOn'],
+      ['vibration', 'Vibrations', 'vibrateOn'],
+      ['music', 'Music', 'musicOn'],
+      ['darkMode', 'Dark Mode', 'moon'],
     ]) {
-      const col = el('div', 'settings-orb-col');
-      const btn = el('button', 'settings-orb');
-      btn.type = 'button';
-      const sync = on => {
-        btn.setAttribute('aria-pressed', String(on));
-        btn.replaceChildren(svgIcon(on ? iconOn : iconOff, 22));
-      };
-      sync(Boolean(settings[key]));
-      btn.addEventListener('click', () => { sync(onToggle(key)); sfx('uiClick'); });
-      col.append(btn, el('span', '', label));
-      row.append(col);
+      const row = el('div', 'vs-row');
+      const left = el('div', 'vs-left');
+      left.append(svgIcon(icon, 19, 'ui-svg vs-ico'), el('span', '', label));
+      const sw = el('button', `vs-switch${settings[key] ? ' on' : ''}`);
+      sw.type = 'button';
+      sw.setAttribute('role', 'switch');
+      sw.setAttribute('aria-checked', String(Boolean(settings[key])));
+      sw.append(el('i', 'vs-knob'));
+      sw.addEventListener('click', () => {
+        const next = Boolean(onToggle(key));
+        sw.classList.toggle('on', next);
+        sw.setAttribute('aria-checked', String(next));
+        sfx('uiClick');
+      });
+      row.append(left, sw);
+      list.append(row);
     }
-    return row;
+    return list;
   }
 
   function confirmLifeLoss(actionLabel, onConfirm, onCancel) {
@@ -147,36 +152,32 @@ export function createPopupManager({ audio } = {}) {
     },
     openPausePopup({ levelLabel, settings, moves, unlimited, onToggle, onResume, onRestart, onHome }) {
       const frag = document.createDocumentFragment();
-      const head = el('div', 'popup-hero-row');
-      head.append(img('assets/hero_butterfly.png', ''), el('div', 'popup-badge-pill', levelLabel));
-      const tray = el('div', 'popup-tray');
-      tray.append(buildToggles(settings, onToggle));
-      frag.append(head, tray);
+      const tray = el('div', 'popup-tray is-video-tray');
+      tray.append(buildSettingsRows(settings, onToggle));
+      frag.append(tray);
       const pair = el('div', 'pause-pair');
-      const rBtn = el('button', 'plush-action blue');
-      rBtn.type = 'button'; rBtn.append(svgIcon('retry', 17), el('span', '', 'Restart'));
-      rBtn.addEventListener('click', () => {
-        sfx('uiClick');
-        if (moves > 0 && !unlimited) confirmLifeLoss('Restart', onRestart, () => this.openPausePopup({ levelLabel, settings, moves, unlimited, onToggle, onResume, onRestart, onHome }));
-        else { dismissHandler = null; closePopup(onRestart); }
-      });
-      const hBtn = el('button', 'plush-action blue');
-      hBtn.type = 'button'; hBtn.append(svgIcon('home', 17), el('span', '', 'Home'));
+      const hBtn = el('button', 'plush-action red');
+      hBtn.type = 'button'; hBtn.append(el('span', '', 'Home'));
       hBtn.addEventListener('click', () => {
         sfx('uiClick');
         if (moves > 0 && !unlimited) confirmLifeLoss('Go Home', onHome, () => this.openPausePopup({ levelLabel, settings, moves, unlimited, onToggle, onResume, onRestart, onHome }));
         else { dismissHandler = null; closePopup(onHome); }
       });
-      pair.append(rBtn, hBtn);
+      const rBtn = el('button', 'plush-action blue');
+      rBtn.type = 'button'; rBtn.append(el('span', '', 'Restart'));
+      rBtn.addEventListener('click', () => {
+        sfx('uiClick');
+        if (moves > 0 && !unlimited) confirmLifeLoss('Restart', onRestart, () => this.openPausePopup({ levelLabel, settings, moves, unlimited, onToggle, onResume, onRestart, onHome }));
+        else { dismissHandler = null; closePopup(onRestart); }
+      });
+      pair.append(hBtn, rBtn);
       frag.append(pair);
-      openPanel({ title: 'Paused', kind: 'pause', content: frag, onDismiss: onResume, actions: [{ label: 'Resume', icon: 'play', tone: 'green', act: onResume }] });
+      openPanel({ title: 'Settings', kind: 'pause', content: frag, onDismiss: onResume, actions: [] });
     },
     openSettingsPopup({ settings, currentLevel, maxLevel, onToggle, onToggleFps, onJumpLevel, onResetProgress }) {
       const frag = document.createDocumentFragment();
-      const head = el('div', 'popup-hero-row');
-      head.append(img('assets/icon_settings.png', ''), el('div', 'popup-badge-pill', 'Audio & Theme'));
-      const tray1 = el('div', 'popup-tray');
-      tray1.append(buildToggles(settings, onToggle));
+      const tray1 = el('div', 'popup-tray is-video-tray');
+      tray1.append(buildSettingsRows(settings, onToggle));
       const extra = el('div', 'popup-tray');
       const row1 = el('div', 'settings-row');
       const fpsBtn = el('button', 'mini-btn', settings.showFps ? 'FPS: ON' : 'FPS: OFF');
@@ -203,8 +204,8 @@ export function createPopupManager({ audio } = {}) {
         dismissHandler = null; closePopup(onResetProgress);
       });
       extra.append(row1, resetBtn);
-      frag.append(head, tray1, extra);
-      openPanel({ title: 'Settings', kind: 'settings', content: frag, actions: [{ label: 'Done', tone: 'green' }] });
+      frag.append(tray1, extra);
+      openPanel({ title: 'Settings', kind: 'settings', content: frag, actions: [{ label: 'Close', tone: 'green' }] });
     },
     openWinPopup({ levelLabel, patternName, moves, mistakes, awarded, firstCompletion, isLastLevel, onNext, onHome }) {
       const box = el('div', 'popup-story');

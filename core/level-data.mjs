@@ -6,7 +6,7 @@ let cachedDataset = null;
 export async function loadTangleDataset() {
   if (cachedDataset) return cachedDataset;
   if (typeof window !== 'undefined' && typeof fetch === 'function') {
-    const res = await fetch('./core/levels-100.json');
+    const res = await fetch('./core/levels-100.json?v=8');
     if (!res.ok) throw new Error(`Failed to load Line Tangle levels (${res.status})`);
     cachedDataset = await res.json();
     return cachedDataset;

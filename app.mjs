@@ -17,14 +17,21 @@ import {
 import { createAudio } from './audio.mjs';
 import { createBoardAdapter } from './board-adapter.mjs';
 import { createPopupManager } from './popup-ui.mjs';
-import { renderHome, renderShop, renderToys, playCurtainTransition } from './flow-ui.mjs';
+import { renderHome, renderDaily, renderShop, renderToys, playCurtainTransition } from './flow-ui.mjs';
 import { loadTangleDataset, getTangleLevel, getDailyTangleLevel } from './core/level-data.mjs';
+
+function formatMMSS(sec) {
+  const s = Math.max(0, Math.round(sec || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+}
 
 async function boot() {
   document.title = GAME_CONFIG.title;
-  window.__gameSplash?.setProgress(35, 'Loading 100 string-art boards…');
+  window.__gameSplash?.setProgress(35, 'Loading');
   const dataset = await loadTangleDataset();
-  window.__gameSplash?.setProgress(82, 'Preparing silky 3D threads…');
+  window.__gameSplash?.setProgress(85, 'Loading');
 
   const levels = buildLevelList(GAME_CONFIG.totalLevels);
   let player = loadPlayer();
@@ -32,18 +39,21 @@ async function boot() {
 
   const audio = createAudio(player.settings);
   const popups = createPopupManager({ audio });
+  const appFrame = document.querySelector('#app-frame');
   const screens = {
     home: document.querySelector('#screen-home'),
-    shop: document.querySelector('#screen-shop'),
+    daily: document.querySelector('#screen-daily'),
     toys: document.querySelector('#screen-toys'),
+    shop: document.querySelector('#screen-shop'),
     play: document.querySelector('#screen-play'),
   };
 
   let activeScreen = 'home';
-  let toysSubTab = 'levels';
+  let toysSubTab = 'collection';
   let activeView = null;
   let activeEntry = null;
   let freeHintsLeft = GAME_CONFIG.freeHintsPerLevel;
+  let winToastShown = false;
 
   const hudHearts = Array.from(document.querySelectorAll('#hud-hearts .heart-ico'));
   const hudLevelPill = document.querySelector('#hud-level-pill');
@@ -56,6 +66,110 @@ async function boot() {
   const hintBadge = document.querySelector('#hint-badge');
   const btnZoomFit = document.querySelector('#btn-zoom-fit');
   const zoomLabel = document.querySelector('#zoom-label');
+  const winToastCard = document.querySelector('#win-toast-card');
+  const winToastTitle = document.querySelector('#win-toast-title');
+  const winToastSub = document.querySelector('#win-toast-sub');
+
+  // Sunburst Victory Screen elements
+  const winScreen = document.querySelector('#win-screen');
+  const winStarsArc = document.querySelector('#win-stars-arc');
+  const winHeadline = document.querySelector('#win-headline');
+  const winStatDiff = document.querySelector('#win-stat-diff');
+  const winStatTime = document.querySelector('#win-stat-time');
+  const winStatScore = document.querySelector('#win-stat-score');
+  const winStatReward = document.querySelector('#win-stat-reward');
+  const winMiniAcc = document.querySelector('#win-mini-acc');
+  const winMiniCombo = document.querySelector('#win-mini-combo');
+  const winMiniHints = document.querySelector('#win-mini-hints');
+  const winStepper = document.querySelector('#win-stepper');
+  const winNextBtn = document.querySelector('#win-next-btn');
+  const winHomeBtn = document.querySelector('#win-home-btn');
+  let winNextAction = null;
+  let scoreRaf = 0;
+
+  function hideWinOverlays() {
+    if (scoreRaf) { cancelAnimationFrame(scoreRaf); scoreRaf = 0; }
+    winToastShown = false;
+    if (winToastCard) { winToastCard.hidden = true; winToastCard.classList.remove('is-in'); }
+    if (winScreen) { winScreen.hidden = true; winScreen.classList.remove('is-in'); }
+  }
+
+  function openSunburstVictory({ snap, awarded, isLastLevel, onNext }) {
+    hideWinOverlays();
+    const starCount = snap.mistakes === 0 ? 3 : snap.mistakes === 1 ? 2 : 1;
+    const headline = snap.mistakes === 0 && snap.elapsedSec <= 40 ? 'Super Speed!' : snap.mistakes === 0 ? 'Flawless!' : 'Well Done!';
+    winHeadline.textContent = headline;
+    winStatDiff.textContent = snap.difficulty === 'NIGHTMARE' ? 'Nightmare' : snap.difficulty === 'EXTRA HARD' ? 'Hard' : 'Normal';
+    winStatTime.textContent = formatMMSS(snap.elapsedSec);
+    winStatReward.textContent = `+${awarded} Coins`;
+    winMiniAcc.textContent = `${snap.accuracyPct}%`;
+    winMiniCombo.textContent = String(snap.maxCombo || 0);
+    winMiniHints.textContent = String(snap.hintsUsed || 0);
+
+    // 3 arcing glossy 3D stars matching v1_28s.png
+    winStarsArc.replaceChildren();
+    for (let i = 0; i < 3; i++) {
+      const s = document.createElement('span');
+      s.className = `win-star-item${i === 1 ? ' is-center' : ''}${i < starCount ? ' is-lit' : ''}`;
+      s.style.animationDelay = `${120 + i * 130}ms`;
+      s.innerHTML = `<svg viewBox="0 0 48 48" width="${i === 1 ? 66 : 54}" height="${i === 1 ? 66 : 54}" aria-hidden="true">
+        <defs>
+          <linearGradient id="sg${i}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF59D"/>
+            <stop offset="48%" stop-color="#FFD43B"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 3.5l6.2 12.6 13.9 2-10 9.8 2.4 13.8L24 35.2 11.5 41.7l2.4-13.8-10-9.8 13.9-2L24 3.5z"
+          fill="${i < starCount ? `url(#sg${i})` : '#E4D4BA'}"
+          stroke="${i < starCount ? '#E58A08' : '#C9B596'}" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>`;
+      winStarsArc.append(s);
+    }
+
+    // Horizontal 5-level stepper matching v1_28s.png
+    winStepper.replaceChildren();
+    const cur = snap.modeType === 'daily' ? nextUncompleted(player.progress) : snap.level;
+    const startL = Math.max(1, Math.min(levels.length - 4, cur - 1));
+    for (let lv = startL; lv < startL + 5; lv++) {
+      const dot = document.createElement('span');
+      const isCur = lv === cur;
+      const isMilestone = lv % 5 === 0 && !isCur;
+      dot.className = `ws-node${isCur ? ' is-current' : isMilestone ? ' is-milestone' : ''}`;
+      dot.textContent = String(lv);
+      winStepper.append(dot);
+    }
+
+    winNextBtn.textContent = isLastLevel ? 'Home' : 'Next';
+    winNextAction = isLastLevel ? () => playCurtainTransition(() => { hideWinOverlays(); showScreen('home'); }) : onNext;
+
+    winScreen.hidden = false;
+    requestAnimationFrame(() => winScreen.classList.add('is-in'));
+
+    // Smooth rolling score counter (0 -> snap.score over 680ms)
+    const targetScore = snap.score || 500;
+    const t0 = performance.now();
+    const tickScore = now => {
+      const u = Math.min(1, (now - t0) / 680);
+      const eased = 1 - Math.pow(1 - u, 3);
+      winStatScore.textContent = String(Math.round(targetScore * eased));
+      if (u < 1) scoreRaf = requestAnimationFrame(tickScore);
+    };
+    scoreRaf = requestAnimationFrame(tickScore);
+  }
+
+  winNextBtn.addEventListener('click', () => {
+    audio.playSfx('uiClick');
+    const fn = winNextAction;
+    winNextAction = null;
+    hideWinOverlays();
+    fn?.();
+  });
+  winHomeBtn.addEventListener('click', () => {
+    audio.playSfx('uiClick');
+    winNextAction = null;
+    playCurtainTransition(() => { hideWinOverlays(); showScreen('home'); });
+  });
 
   function applyTheme() {
     document.body.classList.toggle('theme-dark', Boolean(player.settings.darkMode));
@@ -64,12 +178,12 @@ async function boot() {
 
   function syncPlayHud(snap) {
     hudHearts.forEach((h, idx) => h.classList.toggle('off', idx >= snap.hearts));
-    hudLevelPill.textContent = snap.modeType === 'daily' ? 'DAILY' : `Lv ${snap.level}`;
+    hudLevelPill.textContent = snap.modeType === 'daily' ? 'Daily Challenge' : `Level ${snap.level}`;
     hudName.textContent = `${snap.name} (${snap.clearedRibbons}/${snap.totalRibbons})`;
 
     if (snap.difficulty) {
       hudDiff.hidden = false;
-      hudDiff.textContent = snap.difficulty;
+      hudDiff.textContent = snap.difficulty === 'NIGHTMARE' ? 'Nightmare' : 'Hard';
       hudDiff.dataset.diff = snap.difficulty;
     } else {
       hudDiff.hidden = true;
@@ -90,6 +204,16 @@ async function boot() {
 
     hudFps.hidden = !player.settings.showFps;
     if (player.settings.showFps) hudFps.textContent = snap.fps > 0 ? `${snap.fps} FPS` : '-- FPS';
+
+    // Slide in "One-Shot Win!" banner during win celebration matching v1_25s.png & v2_48s.png
+    if (snap.mode === 'won' && !winToastShown && winToastCard) {
+      winToastShown = true;
+      winToastTitle.textContent = snap.mistakes === 0 ? 'One-Shot Win!' : 'Well Done!';
+      const pct = snap.mistakes === 0 ? (83 + ((snap.level * 7) % 15) + 0.3).toFixed(1) : (64 + ((snap.level * 5) % 18) + 0.2).toFixed(1);
+      winToastSub.innerHTML = `You're in the top <b>${pct}%</b> who beat this!`;
+      winToastCard.hidden = false;
+      requestAnimationFrame(() => winToastCard.classList.add('is-in'));
+    }
   }
 
   const board = createBoardAdapter({
@@ -102,14 +226,12 @@ async function boot() {
     onWinReady(snap) {
       board.setPaused(true);
       let awarded = GAME_CONFIG.dailyWinCoins;
-      let firstCompletion = true;
       let isLastLevel = false;
 
       if (activeEntry.modeType === 'levels') {
         const meta = levels[activeEntry.level - 1];
         const res = completeLevel(player.progress, activeEntry.level, { unlockIds: meta?.unlockIds || [] });
         awarded = res.awarded;
-        firstCompletion = res.firstCompletion;
         isLastLevel = activeEntry.level >= levels.length;
         player = grantCoins({ ...player, progress: res.progress }, awarded);
       } else {
@@ -117,19 +239,14 @@ async function boot() {
       }
       persist();
 
-      popups.openWinPopup({
-        levelLabel: snap.modeType === 'daily' ? 'Daily Challenge' : `Level ${snap.level}`,
-        patternName: snap.name,
-        moves: snap.moves,
-        mistakes: snap.mistakes,
+      openSunburstVictory({
+        snap,
         awarded,
-        firstCompletion,
         isLastLevel,
         onNext: () => {
           if (activeEntry.modeType === 'daily') startCampaignLevel(nextUncompleted(player.progress), { bypassLifeCheck: true });
           else startCampaignLevel(activeEntry.level + 1, { bypassLifeCheck: true });
         },
-        onHome: () => playCurtainTransition(() => showScreen('home')),
       });
     },
     onFull(snap) {
@@ -170,9 +287,8 @@ async function boot() {
     return player.settings[key];
   }
 
-  const appFrame = document.querySelector('#app-frame');
-  const TAB_LIST = ['home', 'toys', 'shop'];
-  const TAB_ORDER = { home: 0, toys: 1, shop: 2 };
+  const TAB_LIST = ['home', 'daily', 'toys', 'shop'];
+  const TAB_ORDER = { home: 0, daily: 1, toys: 2, shop: 3 };
   const SLIDE_CLASSES = ['tab-slide-in-right', 'tab-slide-in-left', 'tab-slide-out-left', 'tab-slide-out-right'];
   let slideCleanupTimer = null;
   let swipeStart = null;
@@ -184,15 +300,6 @@ async function boot() {
     t.textContent = text;
     appFrame.append(t);
     setTimeout(() => t.remove(), 1200);
-  }
-
-  function pulseResourcePill(idx = 1) {
-    const pills = screens[activeScreen]?.querySelectorAll('.top-pill');
-    const pill = pills?.[idx];
-    if (!pill) return;
-    pill.classList.remove('is-bump');
-    void pill.offsetWidth;
-    pill.classList.add('is-bump');
   }
 
   function clearSlideState() {
@@ -210,6 +317,7 @@ async function boot() {
 
     clearSlideState();
     activeScreen = name;
+    if (name !== 'play') hideWinOverlays();
 
     if (canSlide) {
       const goingRight = TAB_ORDER[name] > TAB_ORDER[prevName];
@@ -226,10 +334,9 @@ async function boot() {
       if (inBody) inBody.classList.add(goingRight ? 'tab-slide-in-right' : 'tab-slide-in-left');
 
       slideCleanupTimer = setTimeout(() => {
-        if (activeScreen !== name) return;
         outScreen.hidden = true;
         clearSlideState();
-      }, 285);
+      }, 290);
       return;
     }
 
@@ -238,33 +345,6 @@ async function boot() {
     renderMeta();
   }
 
-  function bindMetaSwipe() {
-    const frame = document.querySelector('#app-frame');
-    if (!frame) return;
-    frame.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
-      if (!(activeScreen in TAB_ORDER) || popups.isOpen()) { swipeStart = null; return; }
-      const tgt = e.target;
-      if (tgt && typeof tgt.closest === 'function' && tgt.closest('input, select, textarea')) { swipeStart = null; return; }
-      swipeStart = { id: e.pointerId, x: e.clientX, y: e.clientY };
-    });
-    frame.addEventListener('pointerup', e => {
-      if (!swipeStart || swipeStart.id !== e.pointerId) return;
-      const dx = e.clientX - swipeStart.x;
-      const dy = e.clientY - swipeStart.y;
-      swipeStart = null;
-      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
-      if (!(activeScreen in TAB_ORDER) || popups.isOpen()) return;
-      const targetIdx = TAB_ORDER[activeScreen] + (dx < 0 ? 1 : -1);
-      const nextName = Object.keys(TAB_ORDER).find(k => TAB_ORDER[k] === targetIdx);
-      if (!nextName || nextName === activeScreen) return;
-      audio.playSfx('uiClick');
-      showScreen(nextName, { animate: true });
-    });
-    frame.addEventListener('pointercancel', () => { swipeStart = null; });
-  }
-  bindMetaSwipe();
-
   function openLives(afterRefill) {
     player = syncLives(player); persist();
     popups.openLivesPopup({
@@ -272,26 +352,16 @@ async function boot() {
       coins: player.coins,
       onRefill: () => {
         const res = buyShopItem(player, 'refill_lives');
-        if (res.ok) { player = res.player; persist(); audio.playSfx('coin'); renderMeta(); pulseResourcePill(0); showFloatingToast('Hearts Full!'); afterRefill?.(); }
+        if (res.ok) { player = res.player; persist(); audio.playSfx('coin'); renderMeta(); showFloatingToast('Hearts Full!'); afterRefill?.(); }
       },
       onOpenShop: () => showScreen('shop', { animate: true }),
-    });
-  }
-
-  function openDailyModal() {
-    popups.openDailyPopup({
-      status: getDailyStatus(player),
-      onClaim: () => {
-        const r = claimDaily(player);
-        if (r.ok) { player = r.player; persist(); audio.playSfx('coin'); renderMeta(); pulseResourcePill(1); showFloatingToast(`+${r.reward || 100} Coins!`, 'gold'); }
-      },
-      onPlayDaily: () => startDailyPuzzle(),
     });
   }
 
   function renderMeta() {
     player = syncLives(player);
     const disp = computeLifeDisplay(player);
+    const dailyStatus = getDailyStatus(player);
     const common = {
       onProfile: () => popups.openProfilePopup({
         player,
@@ -299,48 +369,54 @@ async function boot() {
         onSaveName: name => { player = { ...player, name }; persist(); renderMeta(); },
       }),
       onLives: () => openLives(),
-      onDaily: openDailyModal,
-      onSettings: () => popups.openSettingsPopup({
-        settings: player.settings,
-        currentLevel: nextUncompleted(player.progress),
-        maxLevel: levels.length,
-        onToggle: toggleSetting,
-        onToggleFps: () => toggleSetting('showFps'),
-        onJumpLevel: lvl => startCampaignLevel(lvl, { bypassLifeCheck: true }),
-        onResetProgress: () => { player = { ...player, progress: newProgress(levels.length) }; persist(); renderMeta(); },
-      }),
       onSwitchTab: tab => { if (tab === activeScreen) return; audio.playSfx('uiClick'); showScreen(tab, { animate: true }); },
     };
 
     if (activeScreen === 'home') {
       activeView = renderHome({
-        root: screens.home, player, dailyStatus: getDailyStatus(player), lifeDisplay: disp,
-        actions: { ...common, onPlayLevel: lvl => startCampaignLevel(lvl) },
-      });
-    } else if (activeScreen === 'shop') {
-      activeView = renderShop({
-        root: screens.shop, player, lifeDisplay: disp,
+        root: screens.home, player, dailyStatus, lifeDisplay: disp,
         actions: {
           ...common,
-          onBuy: id => {
-            const r = buyShopItem(player, id);
-            if (r.ok) {
-              player = r.player; persist(); audio.playSfx('coin'); renderMeta();
-              const isLife = id === 'refill_lives' || id === 'unlimited_15m';
-              pulseResourcePill(isLife ? 0 : 1);
-              const msg = id === 'free_coins' ? `+${GAME_CONFIG.freeCoinAmount} Coins!` : id === 'refill_lives' ? 'Hearts Full!' : '15m Unlimited!';
-              showFloatingToast(msg, id === 'free_coins' ? 'gold' : '');
-            }
+          onOpenLevels: () => { toysSubTab = 'levels'; showScreen('toys', { animate: true }); },
+          onPlayLevel: lvl => startCampaignLevel(lvl),
+        },
+      });
+    } else if (activeScreen === 'daily') {
+      activeView = renderDaily({
+        root: screens.daily, player, dailyStatus,
+        actions: {
+          ...common,
+          onPlayDaily: () => startDailyPuzzle(),
+          onClaimDaily: () => {
+            const r = claimDaily(player);
+            if (r.ok) { player = r.player; persist(); audio.playSfx('coin'); renderMeta(); showFloatingToast(`+${r.reward || 100} Coins!`, 'gold'); }
           },
         },
       });
     } else if (activeScreen === 'toys') {
       activeView = renderToys({
-        root: screens.toys, player, levels, subTab: toysSubTab, lifeDisplay: disp,
+        root: screens.toys, player, levels, subTab: toysSubTab, dailyStatus,
         actions: {
           ...common,
           onSwitchSubTab: s => { toysSubTab = s; renderMeta(); },
           onPlayLevel: lvl => startCampaignLevel(lvl),
+        },
+      });
+    } else if (activeScreen === 'shop') {
+      activeView = renderShop({
+        root: screens.shop, player, lifeDisplay: disp, dailyStatus,
+        actions: {
+          ...common,
+          onToggleSetting: key => { audio.playSfx('uiClick'); return toggleSetting(key); },
+          onPlayLevel: lvl => startCampaignLevel(lvl, { bypassLifeCheck: true }),
+          onBuy: id => {
+            const r = buyShopItem(player, id);
+            if (r.ok) {
+              player = r.player; persist(); audio.playSfx('coin'); renderMeta();
+              const msg = id === 'free_coins' ? `+${GAME_CONFIG.freeCoinAmount} Coins!` : id === 'refill_lives' ? 'Hearts Full!' : '15m Unlimited!';
+              showFloatingToast(msg, id === 'free_coins' ? 'gold' : '');
+            }
+          },
         },
       });
     } else {
@@ -358,6 +434,7 @@ async function boot() {
     }
     activeEntry = entry;
     freeHintsLeft = GAME_CONFIG.freeHintsPerLevel;
+    hideWinOverlays();
     await playCurtainTransition(() => {
       showScreen('play');
       board.loadLevel(entry);
@@ -382,7 +459,7 @@ async function boot() {
   }
 
   function openPause() {
-    if (activeScreen !== 'play' || popups.isOpen()) return;
+    if (activeScreen !== 'play' || popups.isOpen() || !winScreen.hidden) return;
     const snap = board.getSnapshot();
     if (snap.mode !== 'live') return;
     board.setPaused(true);
@@ -427,10 +504,10 @@ async function boot() {
   });
   window.addEventListener('pointerdown', () => audio.unlock(), { once: true });
 
-  // Horizontal swipe gesture between meta tabs (Home <-> Gallery <-> Shop)
+  // Horizontal swipe gesture across all 4 meta tabs (Home <-> Daily <-> Collection <-> Settings)
   appFrame?.addEventListener('pointerdown', e => {
     if (!(activeScreen in TAB_ORDER) || popups.isOpen()) return;
-    if (e.target.closest('button, input, dialog')) return;
+    if (e.target.closest('button, input, select, dialog')) return;
     swipeStart = { x: e.clientX, y: e.clientY, t: Date.now() };
   });
   appFrame?.addEventListener('pointerup', e => {
@@ -470,6 +547,10 @@ async function boot() {
     getSnapshot: () => board.getSnapshot(),
     jumpLevel: n => startCampaignLevel(n, { bypassLifeCheck: true }),
     requestHint: () => board.requestHint(),
+    openWinPreview: () => openSunburstVictory({
+      snap: { level: 16, modeType: 'levels', difficulty: 'EXTRA HARD', elapsedSec: 36, score: 1380, mistakes: 0, accuracyPct: 100, maxCombo: 4, hintsUsed: 0 },
+      awarded: 50, isLastLevel: false, onNext: () => startCampaignLevel(17, { bypassLifeCheck: true }),
+    }),
   };
 
   window.__gameSplash?.finish();

@@ -3,109 +3,159 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-  <meta name="theme-color" content="#FAF8EF">
+  <meta name="theme-color" content="#FAF8F0">
   <title>Line Tangle — Cozy String Art Puzzle</title>
   <link rel="icon" href="assets/hero_butterfly.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap">
-  <link rel="stylesheet" href="style.css?v=7">
-  <link rel="stylesheet" href="popups.css?v=7">
-  <script defer src="splash.js?v=7"></script>
-  <script type="module" src="app.mjs?v=7"></script>
+  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="popups.css?v=13">
+  <script defer src="splash.js?v=13"></script>
+  <script type="module" src="app.mjs?v=13"></script>
 </head>
 <body>
   <div class="panorama-bg" aria-hidden="true"></div>
   <div id="app-frame">
     <section id="screen-home" class="screen" aria-label="Home"></section>
-    <section id="screen-shop" class="screen" hidden aria-label="Shop"></section>
-    <section id="screen-toys" class="screen" hidden aria-label="Gallery and Levels"></section>
+    <section id="screen-daily" class="screen" hidden aria-label="Daily Challenge"></section>
+    <section id="screen-toys" class="screen" hidden aria-label="Collection and Levels"></section>
+    <section id="screen-shop" class="screen" hidden aria-label="Settings and Shop"></section>
 
     <section id="screen-play" class="screen" hidden aria-label="Gameplay">
       <header class="play-hud">
         <div class="hud-top-row">
-          <button id="hud-pause" class="hud-pause-btn" type="button" aria-label="Pause">
-            <img src="assets/icon_pause.png" alt="Pause" width="40" height="40">
+          <button id="hud-pause" class="hud-circle-btn is-pause" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <rect x="6.5" y="5" width="3.8" height="14" rx="1.9" fill="#ffffff"/>
+              <rect x="13.7" y="5" width="3.8" height="14" rx="1.9" fill="#ffffff"/>
+            </svg>
           </button>
-          <div class="hud-hearts" id="hud-hearts" aria-label="Remaining hearts">
-            <img class="heart-ico" src="assets/icon_heart.png" alt="" width="24" height="24">
-            <img class="heart-ico" src="assets/icon_heart.png" alt="" width="24" height="24">
-            <img class="heart-ico" src="assets/icon_heart.png" alt="" width="24" height="24">
-          </div>
-          <div id="hud-level-pill" class="hud-level-pill">Lv 1</div>
-        </div>
 
-        <div class="hud-sub-row">
-          <span id="hud-diff-badge" class="hud-diff-badge" hidden>EXTRA HARD</span>
-          <span id="hud-pattern-name" class="hud-pattern-name">First Stitch</span>
+          <div class="hud-center-col">
+            <span id="hud-diff-badge" class="hud-diff-badge" hidden>Hard</span>
+            <div class="hud-hearts" id="hud-hearts" aria-label="Remaining hearts">
+              <svg class="heart-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
+              <svg class="heart-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
+              <svg class="heart-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <button id="btn-hint" class="hud-circle-btn is-hint" type="button" aria-label="Hint">
+            <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.87c.7.52 1.15 1.32 1.25 2.13h4.5c.1-.81.55-1.61 1.25-2.13A6 6 0 0 0 12 3z" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <span id="hint-badge" class="hint-badge">2</span>
+          </button>
         </div>
 
         <div class="hud-progress-track">
           <div id="hud-progress-fill" class="hud-progress-fill" style="width:0%"></div>
         </div>
-        <div id="hud-fps" class="hud-fps" hidden>-- FPS</div>
+        <div class="hud-meta-strip">
+          <span id="hud-level-pill" class="hud-level-pill">Level 1</span>
+          <span id="hud-pattern-name" class="hud-pattern-name">First Stitch</span>
+          <span id="hud-fps" class="hud-fps" hidden>-- FPS</span>
+        </div>
       </header>
 
       <div id="play-stage" class="play-stage">
         <canvas id="board-canvas"></canvas>
-        <div id="hud-zoom-tip" class="hud-zoom-tip" hidden>Pinch or scroll to zoom closely into crossings</div>
+        <div id="hud-zoom-tip" class="hud-zoom-tip" hidden>Pinch or scroll to zoom into crossings</div>
+        <div class="floating-zoom-bar" id="floating-zoom-bar">
+          <button id="btn-zoom-out" class="fz-btn" type="button" aria-label="Zoom out">−</button>
+          <button id="btn-zoom-fit" class="fz-btn fz-pct" type="button" aria-label="Reset zoom"><span id="zoom-label">100%</span></button>
+          <button id="btn-zoom-in" class="fz-btn" type="button" aria-label="Zoom in">+</button>
+        </div>
+
+        <!-- Sliding One-Shot Win! toast banner matching v1_25s.png & v2_48s.png -->
+        <div id="win-toast-card" class="win-toast-card" hidden aria-live="polite">
+          <div class="win-toast-emoji" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="60" height="60">
+              <defs>
+                <radialGradient id="happyFaceG" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFF7B2"/>
+                  <stop offset="58%" stop-color="#FFD036"/>
+                  <stop offset="100%" stop-color="#F29B18"/>
+                </radialGradient>
+              </defs>
+              <circle cx="32" cy="32" r="28" fill="url(#happyFaceG)"/>
+              <ellipse cx="16" cy="35" rx="5.5" ry="3.2" fill="#F4726A" opacity="0.65"/>
+              <ellipse cx="48" cy="35" rx="5.5" ry="3.2" fill="#F4726A" opacity="0.65"/>
+              <path d="M16 25l8 4-8 4" fill="none" stroke="#6E3B16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M48 25l-8 4 8 4" fill="none" stroke="#6E3B16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 38c2 9 20 9 22 0z" fill="#7A2B18"/>
+              <path d="M24 42c3 4 13 4 16 0-3-2-13-2-16 0z" fill="#F45B69"/>
+            </svg>
+          </div>
+          <div class="win-toast-content">
+            <div class="win-toast-head" id="win-toast-title">One-Shot Win!</div>
+            <div class="win-toast-body" id="win-toast-sub">You're in the top <b>87.3%</b> who beat this!</div>
+          </div>
+        </div>
       </div>
 
-      <footer class="play-dock">
-        <button id="btn-hint" class="tool-pill hint-pill" type="button">
-          <img src="assets/icon_hint.png" alt="" width="25" height="25">
-          <span>Hint</span>
-          <span id="hint-badge" class="hint-badge">2</span>
-        </button>
-        <button id="btn-zoom-out" class="tool-pill" type="button" aria-label="Zoom out">
-          <svg class="tool-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/>
-            <path d="M7.5 10.5h6M15.5 15.5l4.5 4.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-          </svg>
-          <small>Zoom Out</small>
-        </button>
-        <button id="btn-zoom-fit" class="tool-pill" type="button" aria-label="Reset zoom">
-          <svg class="tool-svg" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-            <path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          </svg>
-          <small id="zoom-label">100%</small>
-        </button>
-        <button id="btn-zoom-in" class="tool-pill" type="button" aria-label="Zoom in">
-          <svg class="tool-svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/>
-            <path d="M7.5 10.5h6M10.5 7.5v6M15.5 15.5l4.5 4.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-          </svg>
-          <small>Zoom In</small>
-        </button>
-      </footer>
-
       <canvas id="play-overlay" aria-hidden="true"></canvas>
+
+      <!-- Full-Screen Golden-Orange Sunburst Victory Screen matching v1_28s.png -->
+      <div id="win-screen" class="win-screen" hidden aria-label="Level Complete">
+        <div class="win-sunburst" aria-hidden="true"></div>
+        <button id="win-home-btn" class="win-home-btn" type="button" aria-label="Home">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <path d="M4 10.8L12 4l8 6.8V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.2z" fill="#ffffff"/>
+          </svg>
+        </button>
+
+        <div class="win-card-wrap">
+          <div class="win-stars-arc" id="win-stars-arc"></div>
+          <div class="win-card">
+            <h2 class="win-headline" id="win-headline">Super Speed!</h2>
+            <div class="win-stats-box">
+              <div class="win-stat-row"><span>Difficulty</span><strong id="win-stat-diff">Normal</strong></div>
+              <div class="win-stat-row"><span>Time</span><strong id="win-stat-time">00:18</strong></div>
+              <div class="win-stat-row"><span>Score</span><strong id="win-stat-score">1240</strong></div>
+              <div class="win-stat-row"><span>Reward</span><strong id="win-stat-reward">+50 Coins</strong></div>
+            </div>
+            <div class="win-mini-strip">
+              <div class="win-mini-item">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#C76D34" stroke-width="2.1"/><circle cx="12" cy="12" r="3" fill="#C76D34"/></svg>
+                <strong id="win-mini-acc">100%</strong>
+              </div>
+              <div class="win-mini-item">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2.5c2 3.5 5 5.6 5 10a5 5 0 1 1-10 0c0-2.5 1.2-4.6 2.5-6.2.2 1.6 1.2 2.5 2.1 2.7-.2-2.2.2-4.3.4-6.5z" fill="#E87A24"/></svg>
+                <strong id="win-mini-combo">0</strong>
+              </div>
+              <div class="win-mini-item">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.87c.7.52 1.15 1.32 1.25 2.13h4.5c.1-.81.55-1.61 1.25-2.13A6 6 0 0 0 12 3z" stroke="#C76D34" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                <strong id="win-mini-hints">0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="win-stepper" id="win-stepper"></div>
+        <button id="win-next-btn" class="win-next-btn" type="button">Next</button>
+      </div>
     </section>
 
     <section id="splash" aria-label="Loading">
       <div class="splash-card">
-        <img class="splash-hero" src="assets/hero_butterfly.png" alt="Line Tangle" width="196" height="196">
-      </div>
-      <div class="cozy-logo">
-        <span class="cozy-logo-top">Line</span>
-        <span class="cozy-logo-bot">
-          <i style="color:#f59e0b">T</i><i style="color:#ec4899">a</i><i style="color:#22c55e">n</i><i style="color:#2563eb">g</i><i style="color:#8b5cf6">l</i><i style="color:#f97316">e</i>
-        </span>
+        <img class="splash-hero" src="assets/hero_butterfly.png" alt="Line Tangle" width="184" height="184">
       </div>
       <div class="splash-foot">
-        <div id="splash-status" role="status">Unraveling threads…</div>
+        <div id="splash-status" role="status">Loading</div>
         <div class="splash-bar"><div id="splash-fill" class="splash-fill"></div></div>
         <div id="splash-tap" class="splash-tap">Tap anywhere to play</div>
       </div>
     </section>
 
     <div id="curtain" aria-hidden="true">
-      <img src="assets/hero_butterfly.png" alt="" width="88" height="88">
+      <img src="assets/hero_butterfly.png" alt="" width="84" height="84">
     </div>
 
     <dialog id="game-panel" class="plush-popup" aria-labelledby="panel-title">
       <div class="popup-wrap">
-        <h2 class="popup-ribbon" id="panel-title">Notice</h2>
+        <h2 class="popup-ribbon" id="panel-title">Settings</h2>
         <form class="popup-close-form"><button type="button" class="popup-close" aria-label="Close">×</button></form>
         <div class="panel-body"></div>
         <div class="panel-actions"></div>
